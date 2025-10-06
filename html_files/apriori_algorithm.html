@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap');
+      
+      body {
+        font-family: 'Heebo', sans-serif;
+        direction: rtl;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: white;
+        color: #333333;
+        position: relative;
+      }
+      
+      .header {
+        background-color: #FFD700;
+        padding: 20px 80px;
+        color: #CC0000;
+        font-size: 36px;
+        font-weight: 700;
+      }
+      
+      .content-container {
+        padding: 40px 80px;
+        display: flex;
+      }
+      
+      .text-content {
+        flex: 1;
+        padding-left: 40px;
+      }
+      
+      .visual-content {
+        flex: 1;
+      }
+      
+      .accent-bar {
+        height: 4px;
+        width: 80px;
+        background-color: #4A90E2;
+        margin-bottom: 20px;
+      }
+      
+      .property-box {
+        background-color: #F8F9FA;
+        border-right: 4px solid #4A90E2;
+        padding: 16px;
+        margin-bottom: 20px;
+        border-radius: 4px;
+      }
+      
+      .step {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 16px;
+      }
+      
+      .step-number {
+        background-color: #4A90E2;
+        color: white;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: 12px;
+        flex-shrink: 0;
+      }
+      
+      .watermark {
+        position: absolute;
+        bottom: 20px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 14px;
+        opacity: 0.3;
+      }
+      
+      .note {
+        font-size: 14px;
+        color: #666666;
+        font-style: italic;
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="header">
+        מציאת קבוצות פריטים תכופות - אלגוריתם Apriori
+      </div>
+      <div class="content-container">
+        <div class="text-content">
+          <div class="accent-bar"></div>
+          <p class="text-lg mb-4">
+            אלגוריתם לחילוץ חוקים מבסיס נתונים כך שהסיכוי שהחוק יופיע הוא גבוה
+          </p>
+          
+          <div class="property-box">
+            <h3 class="text-xl font-bold mb-2">תכונת קבוצת פריטים תכופה:</h3>
+            <p class="text-lg">כל תת-קבוצה של קבוצת פריטים תכופה חייבת להיות תכופה</p>
+          </div>
+          
+          <h3 class="text-xl font-bold text-blue-600 mb-4">רעיון בסיסי:</h3>
+          
+          <div class="step">
+            <div class="step-number">1</div>
+            <div>
+              <p class="text-lg">בדוק קבוצות מועמדות בגודל i</p>
+            </div>
+          </div>
+          
+          <div class="step">
+            <div class="step-number">2</div>
+            <div>
+              <p class="text-lg">בחר קבוצות פריטים תכופות בגודל i</p>
+            </div>
+          </div>
+          
+          <div class="step">
+            <div class="step-number">3</div>
+            <div>
+              <p class="text-lg">צור מועמדים בגודל i+1 על ידי איחוד של קבוצות פריטים תכופות שנמצאו באיטרציות 1, 2, ..., i</p>
+            </div>
+          </div>
+          
+          <div class="step">
+            <div class="step-number">4</div>
+            <div>
+              <p class="text-lg">בדוק מועמדים</p>
+            </div>
+          </div>
+          
+          <div class="mt-6">
+            <p class="text-lg">
+              <span class="font-bold">יתרון:</span> האלגוריתם מצמצם את מרחב החיפוש באופן משמעותי על ידי שימוש בתכונת קבוצת הפריטים התכופה.
+            </p>
+          </div>
+        </div>
+        
+        <div class="visual-content">
+          <div style="height: 500px;">
+            <svg width="500" height="500" viewBox="0 0 500 500">
+              <!-- Level 1: Single items -->
+              <g class="level-1">
+                <circle cx="100" cy="80" r="30" fill="#4A90E2" opacity="0.8" />
+                <text x="100" y="85" text-anchor="middle" fill="white" font-weight="bold">{A}</text>
+                
+                <circle cx="200" cy="80" r="30" fill="#4A90E2" opacity="0.8" />
+                <text x="200" y="85" text-anchor="middle" fill="white" font-weight="bold">{B}</text>
+                
+                <circle cx="300" cy="80" r="30" fill="#4A90E2" opacity="0.8" />
+                <text x="300" y="85" text-anchor="middle" fill="white" font-weight="bold">{C}</text>
+                
+                <circle cx="400" cy="80" r="30" fill="#4A90E2" opacity="0.8" />
+                <text x="400" y="85" text-anchor="middle" fill="white" font-weight="bold">{D}</text>
+              </g>
+              
+              <!-- Level 2: Pairs -->
+              <g class="level-2">
+                <circle cx="150" cy="200" r="35" fill="#4A90E2" opacity="0.8" />
+                <text x="150" y="205" text-anchor="middle" fill="white" font-weight="bold">{A,B}</text>
+                
+                <circle cx="250" cy="200" r="35" fill="#4A90E2" opacity="0.8" />
+                <text x="250" y="205" text-anchor="middle" fill="white" font-weight="bold">{A,C}</text>
+                
+                <circle cx="350" cy="200" r="35" fill="#4A90E2" opacity="0.8" />
+                <text x="350" y="205" text-anchor="middle" fill="white" font-weight="bold">{B,C}</text>
+              </g>
+              
+              <!-- Level 3: Triplets -->
+              <g class="level-3">
+                <circle cx="250" cy="320" r="40" fill="#4A90E2" opacity="0.8" />
+                <text x="250" y="325" text-anchor="middle" fill="white" font-weight="bold">{A,B,C}</text>
+              </g>
+              
+              <!-- Connections -->
+              <g class="connections" stroke="#333" stroke-width="2" opacity="0.6">
+                <!-- Level 1 to 2 -->
+                <line x1="100" y1="110" x2="150" y2="170" />
+                <line x1="200" y1="110" x2="150" y2="170" />
+                
+                <line x1="100" y1="110" x2="250" y2="170" />
+                <line x1="300" y1="110" x2="250" y2="170" />
+                
+                <line x1="200" y1="110" x2="350" y2="170" />
+                <line x1="300" y1="110" x2="350" y2="170" />
+                
+                <!-- Level 2 to 3 -->
+                <line x1="150" y1="235" x2="250" y2="285" />
+                <line x1="250" y1="235" x2="250" y2="285" />
+                <line x1="350" y1="235" x2="250" y2="285" />
+              </g>
+              
+              <!-- Labels -->
+              <g class="labels" font-size="14" fill="#333">
+                <text x="50" y="80" text-anchor="end" font-weight="bold">מעבר 1:</text>
+                <text x="50" y="200" text-anchor="end" font-weight="bold">מעבר 2:</text>
+                <text x="50" y="320" text-anchor="end" font-weight="bold">מעבר 3:</text>
+                
+                <text x="450" y="420" text-anchor="middle" font-style="italic">הערה: {D} לא מופיע במעבר 2 כי אינו תכוף</text>
+              </g>
+            </svg>
+          </div>
+          
+          <div class="note">
+            <p>האלגוריתם מתחיל עם פריטים בודדים, מוצא את הפריטים התכופים, ואז בונה קבוצות גדולות יותר בכל מעבר.</p>
+            <p>בכל שלב, רק קבוצות פריטים שכל תתי-הקבוצות שלהן תכופות נבדקות.</p>
+          </div>
+        </div>
+      </div>
+      <div class="watermark">ד"ר יורם סגל © כל הזכויות שמורות</div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap');
+      
+      body {
+        font-family: 'Heebo', sans-serif;
+        direction: rtl;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: white;
+        color: #333333;
+        position: relative;
+      }
+      
+      .header {
+        background-color: #FFD700;
+        padding: 20px 80px;
+        color: #CC0000;
+        font-size: 36px;
+        font-weight: 700;
+      }
+      
+      .content-container {
+        padding: 40px 80px;
+        display: flex;
+      }
+      
+      .text-content {
+        flex: 1;
+        padding-left: 40px;
+      }
+      
+      .code-content {
+        flex: 1;
+        background-color: #F8F9FA;
+        border-radius: 8px;
+        padding: 20px;
+        font-family: 'Courier New', monospace;
+        direction: ltr;
+        overflow-x: auto;
+      }
+      
+      .accent-bar {
+        height: 4px;
+        width: 80px;
+        background-color: #4A90E2;
+        margin-bottom: 20px;
+      }
+      
+      .watermark {
+        position: absolute;
+        bottom: 20px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 14px;
+        opacity: 0.3;
+      }
+      
+      .code-line {
+        margin-bottom: 6px;
+      }
+      
+      .code-comment {
+        color: #6B7280;
+      }
+      
+      .keyword {
+        color: #7952B3;
+      }
+      
+      .function {
+        color: #0D6EFD;
+      }
+      
+      .string {
+        color: #198754;
+      }
+      
+      .reference-box {
+        background-color: #F8F9FA;
+        border-right: 4px solid #4A90E2;
+        padding: 12px;
+        margin-top: 20px;
+        font-size: 14px;
+      }
+      
+      .note {
+        font-size: 14px;
+        color: #666666;
+        font-style: italic;
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="header">
+        2. כריית כללי אסוציאציה ב-Python
+      </div>
+      <div class="content-container">
+        <div class="text-content">
+          <div class="accent-bar"></div>
+          <h2 class="text-2xl font-bold text-blue-600 mb-4">בידוד משתנים מספריים/רציפים</h2>
+          
+          <p class="text-lg mb-4">
+            לפני שניתן לכרות כללי אסוציאציה, יש להמיר משתנים מספריים/רציפים למשתנים קטגוריים.
+          </p>
+          
+          <div class="mt-6">
+            <h3 class="text-xl font-bold mb-3">משתנים לבידוד:</h3>
+            <ul class="list-disc mr-6 space-y-2">
+              <li>age - גיל</li>
+              <li>hours-per-week - שעות עבודה בשבוע</li>
+              <li>capital-gain - רווח הון</li>
+              <li>capital-loss - הפסד הון</li>
+            </ul>
+          </div>
+          
+          <div class="mt-6">
+            <h3 class="text-xl font-bold mb-3">שיטת הבידוד:</h3>
+            <p class="text-lg">
+              שימוש בפונקציית <span class="font-mono">pd.cut</span> של pandas ליצירת קטגוריות מתוך משתנים רציפים.
+            </p>
+          </div>
+          
+          <div class="note mt-4">
+            <p>שימו לב: משתנה income הוא כבר בינארי ∈ {≤50K, >50K}</p>
+          </div>
+          
+          <div class="reference-box">
+            <p>הקוד המלא זמין בקובץ: <strong>code_slide_18.py</strong></p>
+          </div>
+        </div>
+        
+        <div class="code-content">
+          <div class="code-line"><span class="code-comment"># בידוד משתנים מספריים לקטגוריות</span></div>
+          <div class="code-line"><span class="keyword">import</span> pandas <span class="keyword">as</span> pd</div>
+          <div class="code-line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</div>
+          <div class="code-line">&nbsp;</div>
+          <div class="code-line"><span class="code-comment"># בידוד משתנה הגיל</span></div>
+          <div class="code-line">age_bins = [0, 25, 45, 65, 100]</div>
+          <div class="code-line">age_labels = ['Young', 'Middle-aged', 'Senior', 'Elderly']</div>
+          <div class="code-line">adult_data['age_cat'] = pd.cut(adult_data['age'], </div>
+          <div class="code-line">                               bins=age_bins, </div>
+          <div class="code-line">                               labels=age_labels)</div>
+          <div class="code-line">&nbsp;</div>
+          <div class="code-line"><span class="code-comment"># בידוד שעות עבודה בשבוע</span></div>
+          <div class="code-line">hours_bins = [0, 20, 40, 60, 100]</div>
+          <div class="code-line">hours_labels = ['Part-time', 'Full-time', 'Over-time', 'Workaholic']</div>
+          <div class="code-line">adult_data['hours_cat'] = pd.cut(adult_data['hours-per-week'], </div>
+          <div class="code-line">                                 bins=hours_bins, </div>
+          <div class="code-line">                                 labels=hours_labels)</div>
+          <div class="code-line">&nbsp;</div>
+          <div class="code-line"><span class="code-comment"># בידוד רווח הון</span></div>
+          <div class="code-line">gain_bins = [-1, 0, 5000, 20000, np.inf]</div>
+          <div class="code-line">gain_labels = ['No-gain', 'Low-gain', 'Medium-gain', 'High-gain']</div>
+          <div class="code-line">adult_data['gain_cat'] = pd.cut(adult_data['capital-gain'], </div>
+          <div class="code-line">                                bins=gain_bins, </div>
+          <div class="code-line">                                labels=gain_labels)</div>
+          <div class="code-line">&nbsp;</div>
+          <div class="code-line"><span class="code-comment"># בידוד הפסד הון</span></div>
+          <div class="code-line">loss_bins = [-1, 0, 1000, 2000, np.inf]</div>
+          <div class="code-line">loss_labels = ['No-loss', 'Low-loss', 'Medium-loss', 'High-loss']</div>
+          <div class="code-line">adult_data['loss_cat'] = pd.cut(adult_data['capital-loss'], </div>
+          <div class="code-line">                                bins=loss_bins, </div>
+          <div class="code-line">                                labels=loss_labels)</div>
+          <div class="code-line">&nbsp;</div>
+          <div class="code-line"><span class="code-comment"># הצגת התפלגות הקטגוריות</span></div>
+          <div class="code-line"><span class="keyword">print</span>(adult_data['age_cat'].value_counts())</div>
+          <div class="code-line"><span class="keyword">print</span>(adult_data['hours_cat'].value_counts())</div>
+        </div>
+      </div>
+      <div class="watermark">ד"ר יורם סגל © כל הזכויות שמורות</div>
+    </div>
+  </body>
+</html>

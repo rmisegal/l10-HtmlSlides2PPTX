@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap');
+      
+      body {
+        font-family: 'Heebo', sans-serif;
+        direction: rtl;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: white;
+        color: #333333;
+        position: relative;
+      }
+      
+      .header {
+        background-color: #FFD700;
+        padding: 20px 80px;
+        color: #CC0000;
+        font-size: 36px;
+        font-weight: 700;
+      }
+      
+      .content-container {
+        padding: 30px 80px;
+        display: flex;
+        flex-direction: column;
+      }
+      
+      .accent-bar {
+        height: 4px;
+        width: 80px;
+        background-color: #4A90E2;
+        margin-bottom: 20px;
+      }
+      
+      .watermark {
+        position: absolute;
+        bottom: 20px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 14px;
+        opacity: 0.3;
+      }
+      
+      .code-box {
+        background-color: #F8F9FA;
+        border-radius: 8px;
+        padding: 15px;
+        font-family: 'Courier New', monospace;
+        direction: ltr;
+        margin-bottom: 20px;
+        font-size: 14px;
+      }
+      
+      .code-comment {
+        color: #6B7280;
+      }
+      
+      .keyword {
+        color: #7952B3;
+      }
+      
+      .function {
+        color: #0D6EFD;
+      }
+      
+      .string {
+        color: #198754;
+      }
+      
+      .reference-box {
+        background-color: #F8F9FA;
+        border-right: 4px solid #4A90E2;
+        padding: 12px;
+        margin-top: 15px;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="header">
+        4. כריית כללי אסוציאציה ב-Python
+      </div>
+      <div class="content-container">
+        <div class="accent-bar"></div>
+        <h2 class="text-2xl font-bold text-blue-600 mb-3">תרשים תדירות פריטים</h2>
+        
+        <p class="text-lg mb-3">
+          לאחר המרת הנתונים לפורמט טרנזקציות, נוכל לבחון את תדירות הפריטים השונים במסד הנתונים.
+        </p>
+        
+        <div class="code-box">
+          <div><span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt</div>
+          <div><span class="keyword">import</span> pandas <span class="keyword">as</span> pd</div>
+          <div>&nbsp;</div>
+          <div><span class="code-comment"># חישוב תדירות הפריטים</span></div>
+          <div>itemFrequency = pd.DataFrame(transactions.sum(axis=0) / transactions.shape[0])</div>
+          <div>itemFrequency.columns = [<span class="string">'support'</span>]</div>
+          <div>&nbsp;</div>
+          <div><span class="code-comment"># סינון פריטים עם תמיכה מעל 0.1</span></div>
+          <div>itemFrequency = itemFrequency[itemFrequency.support >= 0.1]</div>
+          <div>itemFrequency = itemFrequency.sort_values(<span class="string">'support'</span>, ascending=<span class="keyword">True</span>)</div>
+          <div>&nbsp;</div>
+          <div><span class="code-comment"># יצירת תרשים</span></div>
+          <div>plt.figure(figsize=(10, 8))</div>
+          <div>plt.barh(itemFrequency.index, itemFrequency.support)</div>
+          <div>plt.title(<span class="string">'Item Frequency (support >= 0.1)'</span>)</div>
+          <div>plt.xlabel(<span class="string">'Relative Frequency'</span>)</div>
+          <div>plt.tight_layout()</div>
+          <div>plt.show()</div>
+        </div>
+        
+        <div class="reference-box mb-3">
+          <p>הקוד המלא זמין בקובץ: <strong>code_slide_20.py</strong></p>
+        </div>
+        
+        <div style="height: 350px;">
+          <canvas id="itemFrequencyChart"></canvas>
+        </div>
+      </div>
+      <div class="watermark">ד"ר יורם סגל © כל הזכויות שמורות</div>
+    </div>
+    
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('itemFrequencyChart').getContext('2d');
+        
+        // Sample data representing item frequencies
+        const data = {
+          labels: [
+            'workclass=Private', 
+            'education=HS-grad', 
+            'marital-status=Married-civ-spouse', 
+            'relationship=Husband', 
+            'race=White', 
+            'sex=Male', 
+            'hours-per-week=40-45', 
+            'native-country=United-States',
+            'income=<=50K'
+          ],
+          datasets: [{
+            label: 'תדירות יחסית',
+            data: [0.75, 0.32, 0.46, 0.41, 0.86, 0.67, 0.43, 0.90, 0.76],
+            backgroundColor: '#4A90E2',
+            borderColor: '#2A70C2',
+            borderWidth: 1
+          }]
+        };
+        
+        // Chart configuration
+        const config = {
+          type: 'bar',
+          data: data,
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: false
+              },
+              title: {
+                display: true,
+                text: 'תדירות פריטים (תמיכה >= 0.1)',
+                font: {
+                  size: 16
+                }
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                max: 1,
+                title: {
+                  display: true,
+                  text: 'תדירות יחסית'
+                }
+              },
+              y: {
+                title: {
+                  display: true,
+                  text: 'פריט'
+                }
+              }
+            }
+          }
+        };
+        
+        // Create the chart
+        new Chart(ctx, config);
+      });
+    </script>
+  </body>
+</html>

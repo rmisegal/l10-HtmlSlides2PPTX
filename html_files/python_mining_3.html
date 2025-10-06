@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap');
+      
+      body {
+        font-family: 'Heebo', sans-serif;
+        direction: rtl;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: white;
+        color: #333333;
+        position: relative;
+      }
+      
+      .header {
+        background-color: #FFD700;
+        padding: 20px 80px;
+        color: #CC0000;
+        font-size: 36px;
+        font-weight: 700;
+      }
+      
+      .content-container {
+        padding: 40px 80px;
+        display: flex;
+      }
+      
+      .text-content {
+        flex: 1;
+        padding-left: 40px;
+      }
+      
+      .code-content {
+        flex: 1;
+        background-color: #F8F9FA;
+        border-radius: 8px;
+        padding: 20px;
+        font-family: 'Courier New', monospace;
+        direction: ltr;
+        overflow-x: auto;
+      }
+      
+      .accent-bar {
+        height: 4px;
+        width: 80px;
+        background-color: #4A90E2;
+        margin-bottom: 20px;
+      }
+      
+      .watermark {
+        position: absolute;
+        bottom: 20px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 14px;
+        opacity: 0.3;
+      }
+      
+      .code-line {
+        margin-bottom: 8px;
+        padding-left: 20px;
+      }
+      
+      .code-comment {
+        color: #6B7280;
+      }
+      
+      .keyword {
+        color: #7952B3;
+      }
+      
+      .function {
+        color: #0D6EFD;
+      }
+      
+      .string {
+        color: #198754;
+      }
+      
+      .output-box {
+        background-color: #F8F9FA;
+        border-right: 4px solid #4A90E2;
+        padding: 16px;
+        margin-top: 20px;
+        border-radius: 4px;
+      }
+      
+      .reference-box {
+        background-color: #F8F9FA;
+        border-right: 4px solid #4A90E2;
+        padding: 12px;
+        margin-top: 20px;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="header">
+        3. כריית כללי אסוציאציה ב-Python
+      </div>
+      <div class="content-container">
+        <div class="text-content">
+          <div class="accent-bar"></div>
+          <h2 class="text-2xl font-bold text-blue-600 mb-6">המרה לפורמט טרנזקציות</h2>
+          
+          <p class="text-lg mb-4">
+            לאחר בידוד המשתנים המספריים, יש להמיר את הנתונים לפורמט טרנזקציות שבו כל שורה מייצגת טרנזקציה וכל עמודה מייצגת פריט.
+          </p>
+          
+          <p class="text-lg mb-4">
+            הספרייה <span class="font-bold">mlxtend</span> מספקת פונקציות להמרת נתונים לפורמט המתאים לאלגוריתם Apriori.
+          </p>
+          
+          <div class="output-box">
+            <h3 class="text-xl font-bold mb-2">פלט:</h3>
+            <ul class="list-disc mr-6 space-y-1">
+              <li>טרנזקציות בפורמט דליל (sparse format)</li>
+              <li>32,561 טרנזקציות (שורות)</li>
+              <li>117 פריטים (עמודות)</li>
+            </ul>
+          </div>
+          
+          <div class="reference-box">
+            <p>הקוד המלא זמין בקובץ: <strong>code_slide_19.py</strong></p>
+          </div>
+        </div>
+        
+        <div class="code-content">
+          <div class="code-line"><span class="keyword">from</span> mlxtend.preprocessing <span class="keyword">import</span> TransactionEncoder</div>
+          <div class="code-line"><span class="keyword">import</span> pandas <span class="keyword">as</span> pd</div>
+          <div class="code-line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</div>
+          <div class="code-line">&nbsp;</div>
+          <div class="code-line"><span class="code-comment"># המרת הנתונים לפורמט טרנזקציות</span></div>
+          <div class="code-line">transactions = []</div>
+          <div class="code-line"><span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(adult_df.shape[0]):</div>
+          <div class="code-line">    row = adult_df.iloc[i]</div>
+          <div class="code-line">    transaction = []</div>
+          <div class="code-line">    <span class="keyword">for</span> col <span class="keyword">in</span> adult_df.columns:</div>
+          <div class="code-line">        <span class="keyword">if</span> <span class="function">pd.notna</span>(row[col]):</div>
+          <div class="code-line">            item = <span class="function">f</span><span class="string">"{col}={row[col]}"</span></div>
+          <div class="code-line">            transaction.append(item)</div>
+          <div class="code-line">    transactions.append(transaction)</div>
+          <div class="code-line">&nbsp;</div>
+          <div class="code-line"><span class="code-comment"># המרה למטריצה בינארית</span></div>
+          <div class="code-line">te = <span class="function">TransactionEncoder</span>()</div>
+          <div class="code-line">te_ary = te.<span class="function">fit_transform</span>(transactions)</div>
+          <div class="code-line">df = <span class="function">pd.DataFrame</span>(te_ary, columns=te.columns_)</div>
+          <div class="code-line">&nbsp;</div>
+          <div class="code-line"><span class="code-comment"># הצגת מידע על המטריצה</span></div>
+          <div class="code-line"><span class="function">print</span>(<span class="string">f"צורת המטריצה: {df.shape}"</span>)</div>
+          <div class="code-line"><span class="function">print</span>(<span class="string">f"מספר טרנזקציות: {df.shape[0]}"</span>)</div>
+          <div class="code-line"><span class="function">print</span>(<span class="string">f"מספר פריטים: {df.shape[1]}"</span>)</div>
+          <div class="code-line">&nbsp;</div>
+          <div class="code-line"><span class="code-comment"># פלט:</span></div>
+          <div class="code-line"><span class="code-comment"># צורת המטריצה: (32561, 117)</span></div>
+          <div class="code-line"><span class="code-comment"># מספר טרנזקציות: 32561</span></div>
+          <div class="code-line"><span class="code-comment"># מספר פריטים: 117</span></div>
+        </div>
+      </div>
+      <div class="watermark">ד"ר יורם סגל © כל הזכויות שמורות</div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap');
+      
+      body {
+        font-family: 'Heebo', sans-serif;
+        direction: rtl;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: white;
+        color: #333333;
+        position: relative;
+      }
+      
+      .header {
+        background-color: #FFD700;
+        padding: 20px 80px;
+        color: #CC0000;
+        font-size: 36px;
+        font-weight: 700;
+      }
+      
+      .content-container {
+        padding: 40px 80px;
+        display: flex;
+      }
+      
+      .text-content {
+        flex: 1;
+        padding-left: 40px;
+      }
+      
+      .example-box {
+        flex: 1;
+        background-color: #F8F9FA;
+        border-right: 4px solid #4A90E2;
+        padding: 20px;
+        border-radius: 8px;
+      }
+      
+      .accent-bar {
+        height: 4px;
+        width: 80px;
+        background-color: #4A90E2;
+        margin-bottom: 20px;
+      }
+      
+      .watermark {
+        position: absolute;
+        bottom: 20px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 14px;
+        opacity: 0.3;
+      }
+      
+      .basket-illustration {
+        width: 100%;
+        height: 200px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="header">
+        ניתוח סל קניות
+      </div>
+      <div class="content-container">
+        <div class="text-content">
+          <div class="accent-bar"></div>
+          <h2 class="text-2xl font-bold text-blue-600 mb-4">ניתוח סל קניות</h2>
+          
+          <p class="text-lg mb-6">
+            כללי אסוציאציה מראים את הקשרים בין פריטי נתונים.
+          </p>
+          
+          <p class="text-lg mb-6">
+            באמצעות ניתוח סל קניות, קמעונאים יכולים:
+          </p>
+          
+          <ul class="list-disc mr-6 mb-6">
+            <li class="mb-2">לזהות מוצרים שנרכשים יחד</li>
+            <li class="mb-2">לתכנן אסטרטגיות מבצעים יעילות</li>
+            <li class="mb-2">לארגן את סידור המוצרים בחנות</li>
+            <li class="mb-2">להציע המלצות מותאמות אישית ללקוחות</li>
+          </ul>
+        </div>
+        
+        <div class="example-box">
+          <h3 class="text-xl font-bold mb-4">דוגמה טיפוסית</h3>
+          
+          <p class="mb-4">
+            חנות מכולת שומרת רישום של טרנזקציות שבועיות. כל אחת מייצגת את הפריטים שנרכשו במהלך טרנזקציה אחת בקופה.
+          </p>
+          
+          <p class="mb-4">
+            המטרה של ניתוח סל הקניות היא לקבוע אילו פריטים צפויים להירכש יחד על ידי לקוח.
+          </p>
+          
+          <div class="basket-illustration">
+            <svg width="300" height="180" viewBox="0 0 300 180">
+              <!-- Shopping basket -->
+              <path d="M50,60 L250,60 L230,160 L70,160 Z" fill="#F8F9FA" stroke="#4A90E2" stroke-width="2" />
+              <path d="M70,60 C70,30 130,20 150,20 C170,20 230,30 230,60" fill="none" stroke="#4A90E2" stroke-width="2" />
+              
+              <!-- Items in basket -->
+              <circle cx="100" cy="100" r="20" fill="#4A90E2" opacity="0.7" />
+              <text x="100" y="105" text-anchor="middle" fill="white" font-weight="bold">שמפו</text>
+              
+              <circle cx="150" cy="110" r="20" fill="#4A90E2" opacity="0.7" />
+              <text x="150" y="115" text-anchor="middle" fill="white" font-weight="bold">מרכך</text>
+              
+              <!-- Arrow and explanation -->
+              <path d="M180,90 L220,70" stroke="#CC0000" stroke-width="2" marker-end="url(#arrow)" />
+              <text x="220" y="50" text-anchor="middle" fill="#CC0000" font-weight="bold" font-size="12">עדיף לקדם</text>
+              <text x="220" y="65" text-anchor="middle" fill="#CC0000" font-weight="bold" font-size="12">רק אחד מהם</text>
+              
+              <!-- Arrow marker definition -->
+              <defs>
+                <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+                  <path d="M0,0 L0,6 L9,3 z" fill="#CC0000" />
+                </marker>
+              </defs>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="watermark">ד"ר יורם סגל © כל הזכויות שמורות</div>
+    </div>
+  </body>
+</html>

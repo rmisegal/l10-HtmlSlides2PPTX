@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap');
+      
+      body {
+        font-family: 'Heebo', sans-serif;
+        direction: rtl;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: white;
+        color: #333333;
+        position: relative;
+      }
+      
+      .header {
+        background-color: #FFD700;
+        padding: 20px 80px;
+        color: #CC0000;
+        font-size: 36px;
+        font-weight: 700;
+      }
+      
+      .content-container {
+        padding: 40px 80px;
+        display: flex;
+      }
+      
+      .text-content {
+        flex: 1;
+        padding-left: 40px;
+      }
+      
+      .code-content {
+        flex: 1;
+        background-color: #F8F9FA;
+        border-radius: 8px;
+        padding: 20px;
+        font-family: 'Courier New', monospace;
+        direction: ltr;
+        overflow-x: auto;
+      }
+      
+      .accent-bar {
+        height: 4px;
+        width: 80px;
+        background-color: #4A90E2;
+        margin-bottom: 20px;
+      }
+      
+      .watermark {
+        position: absolute;
+        bottom: 20px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 14px;
+        opacity: 0.3;
+      }
+      
+      .code-line {
+        margin-bottom: 8px;
+        padding-left: 20px;
+      }
+      
+      .code-comment {
+        color: #6B7280;
+      }
+      
+      .keyword {
+        color: #7952B3;
+      }
+      
+      .function {
+        color: #0D6EFD;
+      }
+      
+      .string {
+        color: #198754;
+      }
+      
+      .output-box {
+        background-color: #F8F9FA;
+        border-right: 4px solid #4A90E2;
+        padding: 16px;
+        margin-top: 20px;
+        border-radius: 4px;
+        font-family: 'Courier New', monospace;
+        direction: ltr;
+        font-size: 14px;
+      }
+      
+      .reference-box {
+        background-color: #F8F9FA;
+        border-right: 4px solid #4A90E2;
+        padding: 12px;
+        margin-top: 20px;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="header">
+        5. כריית כללי אסוציאציה ב-Python
+      </div>
+      <div class="content-container">
+        <div class="text-content">
+          <div class="accent-bar"></div>
+          <h2 class="text-2xl font-bold text-blue-600 mb-6">בדיקת טרנזקציה בודדת</h2>
+          
+          <p class="text-lg mb-4">
+            לאחר המרת הנתונים לפורמט טרנזקציות, נוכל לבחון טרנזקציות בודדות כדי להבין את המבנה שלהן.
+          </p>
+          
+          <p class="text-lg mb-4">
+            בדוגמה זו, נבחן את הטרנזקציה הראשונה בקובץ הנתונים ונראה את כל הפריטים שהיא מכילה.
+          </p>
+          
+          <div class="mt-6">
+            <h3 class="text-xl font-bold mb-3">מטרות:</h3>
+            <ul class="list-disc mr-6 space-y-2">
+              <li>הבנת מבנה הנתונים לאחר המרה לפורמט טרנזקציות</li>
+              <li>בדיקת תקינות ההמרה</li>
+              <li>הכרת הפריטים בטרנזקציה טיפוסית</li>
+            </ul>
+          </div>
+          
+          <div class="reference-box">
+            <p>הקוד המלא זמין בקובץ: <strong>code_slide_21.py</strong></p>
+          </div>
+        </div>
+        
+        <div class="code-content">
+          <div class="code-line"><span class="code-comment"># בדיקת טרנזקציה בודדת</span></div>
+          <div class="code-line"><span class="keyword">import</span> pandas <span class="keyword">as</span> pd</div>
+          <div class="code-line"><span class="keyword">from</span> mlxtend.preprocessing <span class="keyword">import</span> TransactionEncoder</div>
+          <div class="code-line">&nbsp;</div>
+          <div class="code-line"><span class="code-comment"># טעינת הנתונים המוכנים מהשלב הקודם</span></div>
+          <div class="code-line">df_encoded = pd.read_pickle(<span class="string">'adult_transactions.pkl'</span>)</div>
+          <div class="code-line">&nbsp;</div>
+          <div class="code-line"><span class="code-comment"># בדיקת הטרנזקציה הראשונה</span></div>
+          <div class="code-line">first_transaction = df_encoded.iloc[0]</div>
+          <div class="code-line">&nbsp;</div>
+          <div class="code-line"><span class="code-comment"># הצגת כל הפריטים בטרנזקציה הראשונה</span></div>
+          <div class="code-line">items_in_transaction = first_transaction[first_transaction == <span class="keyword">True</span>].index.tolist()</div>
+          <div class="code-line"><span class="function">print</span>(<span class="string">f"פריטים בטרנזקציה הראשונה: {len(items_in_transaction)}"</span>)</div>
+          <div class="code-line"><span class="keyword">for</span> item <span class="keyword">in</span> items_in_transaction:</div>
+          <div class="code-line">    <span class="function">print</span>(f"- {item}")</div>
+          
+          <div class="output-box">
+            <p>פריטים בטרנזקציה הראשונה: 9</p>
+            <p>- age=39</p>
+            <p>- workclass=State-gov</p>
+            <p>- education=Bachelors</p>
+            <p>- marital-status=Never-married</p>
+            <p>- occupation=Adm-clerical</p>
+            <p>- relationship=Not-in-family</p>
+            <p>- race=White</p>
+            <p>- sex=Male</p>
+            <p>- income=<=50K</p>
+          </div>
+        </div>
+      </div>
+      <div class="watermark">ד"ר יורם סגל © כל הזכויות שמורות</div>
+    </div>
+  </body>
+</html>

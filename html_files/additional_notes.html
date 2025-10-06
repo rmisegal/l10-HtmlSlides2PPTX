@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap');
+      
+      body {
+        font-family: 'Heebo', sans-serif;
+        direction: rtl;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: white;
+        color: #333333;
+        position: relative;
+      }
+      
+      .header {
+        background-color: #FFD700;
+        padding: 20px 80px;
+        color: #CC0000;
+        font-size: 36px;
+        font-weight: 700;
+      }
+      
+      .content-container {
+        padding: 40px 80px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+      
+      .accent-bar {
+        height: 4px;
+        width: 80px;
+        background-color: #4A90E2;
+        margin-bottom: 20px;
+      }
+      
+      .watermark {
+        position: absolute;
+        bottom: 20px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 14px;
+        opacity: 0.3;
+      }
+      
+      .notes-box {
+        background-color: #F8F9FA;
+        border-right: 4px solid #4A90E2;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 4px;
+      }
+      
+      .references-box {
+        background-color: #F8F9FA;
+        border-right: 4px solid #4A90E2;
+        padding: 20px;
+        border-radius: 4px;
+      }
+      
+      .reference-item {
+        margin-bottom: 12px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      
+      .reference-item:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+      
+      .code-files-box {
+        background-color: #F8F9FA;
+        border-right: 4px solid #4A90E2;
+        padding: 20px;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="header">
+        הערות נוספות ומקורות
+      </div>
+      <div class="content-container">
+        <div>
+          <div class="accent-bar"></div>
+          <h2 class="text-2xl font-bold text-blue-600 mb-4">הערות נוספות</h2>
+          
+          <div class="notes-box">
+            <div class="mb-4">
+              <h3 class="text-xl font-bold mb-2">כללי אסוציאציה - כלי חזק לגילוי דפוסים נסתרים</h3>
+              <p>כללי אסוציאציה מאפשרים לנו לגלות קשרים מעניינים בין פריטים במסדי נתונים גדולים, שלא ניתן לזהות בקלות בשיטות אחרות.</p>
+            </div>
+            
+            <div>
+              <h3 class="text-xl font-bold mb-2">יישומים נוספים:</h3>
+              <ul class="list-disc mr-6 space-y-1">
+                <li>רפואה - זיהוי קשרים בין תסמינים, מחלות ותרופות</li>
+                <li>מסחר אלקטרוני - המלצות מוצרים מותאמות אישית</li>
+                <li>רשתות חברתיות - זיהוי קהילות וקשרים בין משתמשים</li>
+                <li>ביולוגיה - ניתוח רצפי DNA וחלבונים</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="code-files-box mt-4">
+            <h3 class="text-xl font-bold mb-3">קבצי קוד Python:</h3>
+            <ul class="list-disc mr-6 space-y-1">
+              <li>algorithm_01.py - אלגוריתם לכריית כללי אסוציאציה</li>
+              <li>code_slide_17.py - טעינת נתוני Adult</li>
+              <li>code_slide_18.py - בידוד משתנים מספריים</li>
+              <li>code_slide_19.py - המרה לפורמט טרנזקציות</li>
+              <li>code_slide_20.py - תרשים תדירות פריטים</li>
+              <li>code_slide_21.py - בדיקת טרנזקציה בודדת</li>
+              <li>code_slide_22.py - הרצת אלגוריתם Apriori</li>
+              <li>code_slide_23.py - סיכום כללים</li>
+              <li>code_slide_24.py - סינון וניתוח כללים</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div>
+          <h2 class="text-2xl font-bold text-blue-600 mb-4">מקורות</h2>
+          
+          <div class="references-box">
+            <div class="reference-item">
+              <p class="font-bold">ספרים:</p>
+              <ul class="list-disc mr-6 mt-1 space-y-1">
+                <li>Han, J., Kamber, M., & Pei, J. (2011). Data Mining: Concepts and Techniques (3rd ed.). Morgan Kaufmann.</li>
+                <li>Aggarwal, C. C. (2015). Data Mining: The Textbook. Springer.</li>
+              </ul>
+            </div>
+            
+            <div class="reference-item">
+              <p class="font-bold">מאמרים:</p>
+              <ul class="list-disc mr-6 mt-1 space-y-1">
+                <li>Agrawal, R., Imieliński, T., & Swami, A. (1993). Mining association rules between sets of items in large databases. ACM SIGMOD Record, 22(2), 207-216.</li>
+                <li>Agrawal, R., & Srikant, R. (1994). Fast algorithms for mining association rules. Proc. 20th Int. Conf. Very Large Data Bases, VLDB, 1215, 487-499.</li>
+              </ul>
+            </div>
+            
+            <div class="reference-item">
+              <p class="font-bold">ספריות Python:</p>
+              <ul class="list-disc mr-6 mt-1 space-y-1">
+                <li>mlxtend - ספריית הרחבות למידת מכונה עם תמיכה באלגוריתם Apriori</li>
+                <li>efficient-apriori - יישום יעיל של אלגוריתם Apriori בפייתון</li>
+                <li>pandas - לעיבוד וניתוח נתונים</li>
+                <li>matplotlib/seaborn - לויזואליזציה של נתונים</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="watermark">ד"ר יורם סגל © כל הזכויות שמורות</div>
+    </div>
+  </body>
+</html>

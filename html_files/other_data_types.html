@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap');
+      
+      body {
+        font-family: 'Heebo', sans-serif;
+        direction: rtl;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: white;
+        color: #333333;
+        position: relative;
+      }
+      
+      .header {
+        background-color: #FFD700;
+        padding: 20px 80px;
+        color: #CC0000;
+        font-size: 36px;
+        font-weight: 700;
+      }
+      
+      .content-container {
+        padding: 40px 80px;
+        display: flex;
+      }
+      
+      .text-content {
+        flex: 1;
+        padding-left: 40px;
+      }
+      
+      .visual-content {
+        flex: 1;
+      }
+      
+      .accent-bar {
+        height: 4px;
+        width: 80px;
+        background-color: #4A90E2;
+        margin-bottom: 20px;
+      }
+      
+      .watermark {
+        position: absolute;
+        bottom: 20px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 14px;
+        opacity: 0.3;
+      }
+      
+      .variable-box {
+        background-color: #F8F9FA;
+        border-right: 4px solid #4A90E2;
+        padding: 16px;
+        margin-bottom: 16px;
+        border-radius: 4px;
+      }
+      
+      .rule-example {
+        background-color: #E6F0FF;
+        padding: 16px;
+        margin-top: 20px;
+        border-radius: 4px;
+        font-weight: 500;
+      }
+      
+      .variable-name {
+        color: #4A90E2;
+        font-weight: 700;
+      }
+      
+      .variable-values {
+        margin-right: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="header">
+        סוגי נתונים אחרים
+      </div>
+      <div class="content-container">
+        <div class="text-content">
+          <div class="accent-bar"></div>
+          <h2 class="text-2xl font-bold text-blue-600 mb-4">כריית כללי אסוציאציה עבור משתנים שאינם בינאריים</h2>
+          
+          <p class="text-lg mb-6">
+            ניתן לכרות כללי אסוציאציה עבור משתנים שאינם בינאריים על ידי המרתם למשתנים בינאריים באמצעות בידוד (discretization).
+          </p>
+          
+          <div class="variable-box">
+            <p class="variable-name">X₁ = מגדר</p>
+            <p class="variable-values">∈ {נקבה, זכר}</p>
+          </div>
+          
+          <div class="variable-box">
+            <p class="variable-name">X₂ = מצב משפחתי</p>
+            <p class="variable-values">∈ {נשוי, רווק, גרוש}</p>
+          </div>
+          
+          <div class="variable-box">
+            <p class="variable-name">X₃ = ביקורים בפאב</p>
+            <p class="variable-values">∈ {≤2, {3,4}, ≥5}</p>
+          </div>
+          
+          <div class="variable-box">
+            <p class="variable-name">X₄ = הכנסה (ש"ח)</p>
+            <p class="variable-values">∈ {≤3,000, [3,000-6,000], [6,000-9,000], ≥9,000}</p>
+          </div>
+          
+          <div class="rule-example">
+            <p>דוגמה לכלל:</p>
+            <p class="mt-2">{X₁=זכר, X₂=נשוי, X₄≤3,000} ⇒ X₃≥5</p>
+          </div>
+        </div>
+        
+        <div class="visual-content">
+          <div style="height: 500px;">
+            <canvas id="discretizationChart"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="watermark">ד"ר יורם סגל © כל הזכויות שמורות</div>
+    </div>
+    
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('discretizationChart').getContext('2d');
+        
+        // Data for the chart
+        const data = {
+          labels: ['הכנסה', 'ביקורים בפאב', 'מצב משפחתי', 'מגדר'],
+          datasets: [
+            {
+              label: 'מספר קטגוריות',
+              data: [4, 3, 3, 2],
+              backgroundColor: '#4A90E2',
+              borderColor: '#2A70C2',
+              borderWidth: 1
+            }
+          ]
+        };
+        
+        // Chart configuration
+        const config = {
+          type: 'bar',
+          data: data,
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: false
+              },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    return `מספר קטגוריות: ${context.raw}`;
+                  }
+                }
+              },
+              title: {
+                display: true,
+                text: 'בידוד משתנים לקטגוריות',
+                font: {
+                  size: 18
+                }
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                grid: {
+                  display: true
+                },
+                ticks: {
+                  stepSize: 1
+                }
+              },
+              y: {
+                grid: {
+                  display: false
+                }
+              }
+            }
+          }
+        };
+        
+        // Create the chart
+        new Chart(ctx, config);
+      });
+    </script>
+  </body>
+</html>

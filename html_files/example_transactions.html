@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap');
+      
+      body {
+        font-family: 'Heebo', sans-serif;
+        direction: rtl;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: white;
+        color: #333333;
+        position: relative;
+      }
+      
+      .header {
+        background-color: #FFD700;
+        padding: 20px 80px;
+        color: #CC0000;
+        font-size: 36px;
+        font-weight: 700;
+      }
+      
+      .content-container {
+        padding: 40px 80px;
+      }
+      
+      .accent-bar {
+        height: 4px;
+        width: 80px;
+        background-color: #4A90E2;
+        margin-bottom: 20px;
+      }
+      
+      .watermark {
+        position: absolute;
+        bottom: 20px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 14px;
+        opacity: 0.3;
+      }
+      
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+      }
+      
+      th {
+        background-color: #4A90E2;
+        color: white;
+        padding: 12px;
+        text-align: right;
+        font-weight: 500;
+      }
+      
+      td {
+        padding: 12px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      
+      tr:nth-child(even) {
+        background-color: #f8f9fa;
+      }
+      
+      .observation {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 12px;
+      }
+      
+      .observation-icon {
+        color: #4A90E2;
+        margin-left: 12px;
+        margin-top: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="header">
+        דוגמה
+      </div>
+      <div class="content-container">
+        <div class="accent-bar"></div>
+        <h2 class="text-2xl font-bold mb-4">פריטים: {בירה, לחם, ריבה, חלב, חמאת בוטנים}</h2>
+        
+        <table>
+          <thead>
+            <tr>
+              <th>טרנזקציה</th>
+              <th>פריטים</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>t1</td>
+              <td>לחם, ריבה, חמאת בוטנים</td>
+            </tr>
+            <tr>
+              <td>t2</td>
+              <td>לחם, חמאת בוטנים</td>
+            </tr>
+            <tr>
+              <td>t3</td>
+              <td>לחם, חלב, חמאת בוטנים</td>
+            </tr>
+            <tr>
+              <td>t4</td>
+              <td>בירה, לחם</td>
+            </tr>
+            <tr>
+              <td>t5</td>
+              <td>בירה, חלב</td>
+            </tr>
+          </tbody>
+        </table>
+        
+        <div class="mt-8">
+          <h3 class="text-xl font-bold text-blue-600 mb-4">תצפיות:</h3>
+          
+          <div class="observation">
+            <div class="observation-icon">
+              <i class="fas fa-circle text-blue-500"></i>
+            </div>
+            <div>
+              <p class="text-lg">ב-<span class="font-bold">100%</span> מהמקרים שבהם נרכשת חמאת בוטנים, נרכש גם לחם.</p>
+            </div>
+          </div>
+          
+          <div class="observation">
+            <div class="observation-icon">
+              <i class="fas fa-circle text-blue-500"></i>
+            </div>
+            <div>
+              <p class="text-lg">ב-<span class="font-bold">33.3%</span> מהמקרים שבהם נרכשת חמאת בוטנים, נרכשת גם ריבה.</p>
+            </div>
+          </div>
+          
+          <div class="observation">
+            <div class="observation-icon">
+              <i class="fas fa-circle text-blue-500"></i>
+            </div>
+            <div>
+              <p class="text-lg">חמאת בוטנים קיימת ב-<span class="font-bold">60%</span> מכלל הטרנזקציות.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="watermark">ד"ר יורם סגל © כל הזכויות שמורות</div>
+    </div>
+  </body>
+</html>

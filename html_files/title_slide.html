@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap');
+      
+      body {
+        font-family: 'Heebo', sans-serif;
+        direction: rtl;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: linear-gradient(135deg, #003366 0%, #1a4d80 100%);
+        color: white;
+        position: relative;
+      }
+      
+      .content-container {
+        padding: 80px;
+      }
+      
+      .title {
+        font-size: 64px;
+        font-weight: 700;
+        color: #FFD700;
+        margin-bottom: 40px;
+      }
+      
+      .subtitle {
+        font-size: 36px;
+        font-weight: 500;
+        margin-bottom: 20px;
+      }
+      
+      .details {
+        font-size: 24px;
+        font-weight: 300;
+        margin-bottom: 10px;
+      }
+      
+      .acknowledgment {
+        font-size: 18px;
+        font-weight: 300;
+        margin-top: 40px;
+        font-style: italic;
+      }
+      
+      .watermark {
+        position: absolute;
+        bottom: 20px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 14px;
+        opacity: 0.3;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container flex items-center justify-center">
+      <div class="content-container text-center">
+        <h1 class="title">היסק סטטיסטי וכריית נתונים</h1>
+        <h2 class="subtitle">כללי אסוציאציה</h2>
+        <div class="mt-16">
+          <p class="details">קורס: 371-2-1721, אביב 2015</p>
+          <p class="details">מרצה: ד"ר יורם סגל</p>
+        </div>
+        <p class="acknowledgment">תודה לפרופסור דני וילנציק שעל בסיס ההרצאה שלו נבנתה הרצאה זו</p>
+      </div>
+      <div class="watermark">ד"ר יורם סגל © כל הזכויות שמורות</div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מצגת כללי אסוציאציה</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap');
+    
+    body {
+      font-family: 'Heebo', sans-serif;
+      direction: rtl;
+      background-color: #f0f0f0;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .slide-container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    
+    .slide-frame {
+      width: 1280px;
+      height: 720px;
+      border: none;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    .controls {
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+      background-color: #333;
+      color: white;
+    }
+    
+    .control-button {
+      background-color: #4A90E2;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 0 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 500;
+      transition: background-color 0.3s;
+    }
+    
+    .control-button:hover {
+      background-color: #2A70C2;
+    }
+    
+    .control-button:disabled {
+      background-color: #cccccc;
+      cursor: not-allowed;
+    }
+    
+    .slide-info {
+      margin: 0 20px;
+      display: flex;
+      align-items: center;
+      font-size: 16px;
+    }
+    
+    .slide-title {
+      position: absolute;
+      top: 10px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+      background-color: rgba(255, 255, 255, 0.8);
+      padding: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide-container">
+    <div class="slide-title" id="slideTitle"></div>
+    <iframe id="slideFrame" class="slide-frame" src="title_slide.html"></iframe>
+  </div>
+  
+  <div class="controls">
+    <button id="prevButton" class="control-button" onclick="prevSlide()">הקודם</button>
+    <div class="slide-info">
+      שקף <span id="currentSlideNum">1</span> מתוך <span id="totalSlides">27</span>
+    </div>
+    <button id="nextButton" class="control-button" onclick="nextSlide()">הבא</button>
+  </div>
+
+  <script>
+    // רשימת השקפים
+    const slides = [
+      { id: "title_slide", title: "שקף כותרת" },
+      { id: "association_rules_intro", title: "מבוא לכללי אסוציאציה" },
+      { id: "affinity_analysis", title: "ניתוח זיקה" },
+      { id: "market_basket", title: "ניתוח סל קניות" },
+      { id: "example_transactions", title: "דוגמאות לטרנזקציות" },
+      { id: "definitions", title: "הגדרות" },
+      { id: "support_confidence", title: "תמיכה ומהימנות" },
+      { id: "support_formula", title: "נוסחת התמיכה (Support)" },
+      { id: "support_confidence_examples", title: "דוגמאות לתמיכה ומהימנות" },
+      { id: "lift_measure", title: "מדד Lift" },
+      { id: "conviction_measure", title: "מדד Conviction" },
+      { id: "lift_conviction_examples", title: "דוגמאות ל-Lift ו-Conviction" },
+      { id: "mining_rules_algorithm", title: "אלגוריתם לכריית כללים" },
+      { id: "algorithm_example", title: "דוגמה לאלגוריתם" },
+      { id: "apriori_algorithm", title: "אלגוריתם Apriori" },
+      { id: "apriori_example", title: "דוגמה לאלגוריתם Apriori" },
+      { id: "other_data_types", title: "סוגי נתונים אחרים" },
+      { id: "python_mining_1", title: "כריית כללי אסוציאציה ב-Python 1" },
+      { id: "python_mining_2", title: "כריית כללי אסוציאציה ב-Python 2" },
+      { id: "python_mining_3", title: "כריית כללי אסוציאציה ב-Python 3" },
+      { id: "python_mining_4", title: "כריית כללי אסוציאציה ב-Python 4" },
+      { id: "python_mining_5", title: "כריית כללי אסוציאציה ב-Python 5" },
+      { id: "python_mining_6", title: "כריית כללי אסוציאציה ב-Python 6" },
+      { id: "python_mining_7", title: "כריית כללי אסוציאציה ב-Python 7" },
+      { id: "python_mining_8", title: "כריית כללי אסוציאציה ב-Python 8" },
+      { id: "summary", title: "סיכום" },
+      { id: "additional_notes", title: "הערות נוספות ומקורות" }
+    ];
+    
+    let currentSlideIndex = 0;
+    const totalSlides = slides.length;
+    
+    // עדכון מספרי השקפים
+    document.getElementById('totalSlides').textContent = totalSlides;
+    
+    // פונקציה לעדכון השקף המוצג
+    function updateSlide() {
+      const slideFrame = document.getElementById('slideFrame');
+      const currentSlideNum = document.getElementById('currentSlideNum');
+      const slideTitle = document.getElementById('slideTitle');
+      const prevButton = document.getElementById('prevButton');
+      const nextButton = document.getElementById('nextButton');
+      
+      // עדכון השקף
+      slideFrame.src = slides[currentSlideIndex].id + '.html';
+      currentSlideNum.textContent = currentSlideIndex + 1;
+      slideTitle.textContent = slides[currentSlideIndex].title;
+      
+      // עדכון מצב כפתורים
+      prevButton.disabled = currentSlideIndex === 0;
+      nextButton.disabled = currentSlideIndex === totalSlides - 1;
+    }
+    
+    // מעבר לשקף הבא
+    function nextSlide() {
+      if (currentSlideIndex < totalSlides - 1) {
+        currentSlideIndex++;
+        updateSlide();
+      }
+    }
+    
+    // מעבר לשקף הקודם
+    function prevSlide() {
+      if (currentSlideIndex > 0) {
+        currentSlideIndex--;
+        updateSlide();
+      }
+    }
+    
+    // הוספת תמיכה במקשי מקלדת
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'ArrowRight' || event.key === 'PageUp') {
+        prevSlide();
+      } else if (event.key === 'ArrowLeft' || event.key === 'PageDown' || event.key === ' ') {
+        nextSlide();
+      }
+    });
+    
+    // אתחול השקף הראשון
+    updateSlide();
+  </script>
+</body>
+</html>

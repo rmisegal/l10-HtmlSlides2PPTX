@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap');
+      
+      body {
+        font-family: 'Heebo', sans-serif;
+        direction: rtl;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: white;
+        color: #333333;
+        position: relative;
+      }
+      
+      .header {
+        background-color: #FFD700;
+        padding: 20px 80px;
+        color: #CC0000;
+        font-size: 36px;
+        font-weight: 700;
+      }
+      
+      .content-container {
+        padding: 30px 80px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+      
+      .accent-bar {
+        height: 4px;
+        width: 80px;
+        background-color: #4A90E2;
+        margin-bottom: 15px;
+      }
+      
+      .watermark {
+        position: absolute;
+        bottom: 20px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 14px;
+        opacity: 0.3;
+      }
+      
+      .formula-box {
+        background-color: #F8F9FA;
+        border-right: 4px solid #4A90E2;
+        padding: 15px;
+        margin: 15px 0;
+        border-radius: 4px;
+      }
+      
+      .example-box {
+        background-color: #F8F9FA;
+        border-right: 4px solid #4A90E2;
+        padding: 15px;
+        margin-top: 15px;
+        border-radius: 4px;
+      }
+      
+      .math {
+        direction: ltr;
+        display: inline-block;
+        text-align: left;
+        font-family: 'Times New Roman', Times, serif;
+        font-style: italic;
+      }
+      
+      .variables-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+      }
+      
+      .variables-table th {
+        background-color: #4A90E2;
+        color: white;
+        padding: 8px;
+        text-align: right;
+      }
+      
+      .variables-table td {
+        padding: 8px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      
+      .variables-table tr:nth-child(even) {
+        background-color: #f8fafc;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="header">
+        נוסחת התמיכה (Support)
+      </div>
+      <div class="content-container">
+        <div>
+          <div class="accent-bar"></div>
+          <h2 class="text-2xl font-bold text-blue-600 mb-3">הגדרה פורמלית של תמיכה</h2>
+          
+          <p class="text-lg mb-3">
+            התמיכה (s) של כלל אסוציאציה X ⇒ Y מוגדרת כהסתברות שקבוצות הפריטים X ו-Y יופיעו יחד בטרנזקציה.
+          </p>
+          
+          <div class="formula-box">
+            <p class="text-center text-xl">
+              <span class="math">\(s(X \Rightarrow Y) = P(X \land Y) \approx \left(\frac{1}{n}\right)\sum_{i=1}^{n} 1\{t_i \supseteq (X \cup Y)\}\)</span>
+            </p>
+          </div>
+          
+          <div class="mt-4">
+            <h3 class="text-xl font-bold mb-2">הנוסחה במילים:</h3>
+            <p>התמיכה מחושבת על ידי מציאת הפרופורציה של טרנזקציות במאגר הנתונים שמכילות את כל הפריטים ב-X ואת כל הפריטים ב-Y.</p>
+            <ol class="list-decimal mr-6 mt-2 space-y-1">
+              <li>סופרים את מספר הפעמים שבהן סט הפריטים המלא (X ו-Y יחד) מופיע בטרנזקציות.</li>
+              <li>מחלקים את הספירה במספר הטרנזקציות הכולל (n).</li>
+            </ol>
+          </div>
+        </div>
+        
+        <div>
+          <div class="example-box">
+            <h3 class="text-xl font-bold mb-3">דוגמה מעשית:</h3>
+            <p class="mb-2">מאגר נתונים (D, סך הטרנזקציות n=5):</p>
+            <ul class="list-disc mr-6 space-y-1 mb-3">
+              <li>t1: {לחם, ריבה, חמאת בוטנים}</li>
+              <li>t2: {לחם, חמאת בוטנים}</li>
+              <li>t3: {לחם, חלב, חמאת בוטנים}</li>
+              <li>t4: {בירה, לחם}</li>
+              <li>t5: {בירה, חלב}</li>
+            </ul>
+            
+            <p class="mb-2">הכלל הנבחר: <span class="math">\(X = \{\text{לחם}\} \Rightarrow Y = \{\text{חמאת בוטנים}\}\)</span></p>
+            
+            <p class="mb-2">חישוב התמיכה:</p>
+            <ol class="list-decimal mr-6 space-y-1">
+              <li>האיחוד: <span class="math">\(X \cup Y = \{\text{לחם}, \text{חמאת בוטנים}\}\)</span></li>
+              <li>ספירת הטרנזקציות המכילות את הסט המלא: 3 (t1, t2, t3)</li>
+              <li>חישוב התמיכה: <span class="math">\(s = \frac{3}{5} = 0.60\)</span> או <strong>60%</strong></li>
+            </ol>
+          </div>
+          
+          <div class="mt-4">
+            <table class="variables-table">
+              <thead>
+                <tr>
+                  <th>סימן/משתנה</th>
+                  <th>הסבר</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="math">\(X, Y\)</span></td>
+                  <td>קבוצות פריטים (X - מקדמת, Y - מושפעת)</td>
+                </tr>
+                <tr>
+                  <td><span class="math">\(P(\cdot)\)</span></td>
+                  <td>הסתברות</td>
+                </tr>
+                <tr>
+                  <td><span class="math">\(n\)</span></td>
+                  <td>מספר הטרנזקציות במאגר הנתונים</td>
+                </tr>
+                <tr>
+                  <td><span class="math">\(t_i\)</span></td>
+                  <td>טרנזקציה בודדת</td>
+                </tr>
+                <tr>
+                  <td><span class="math">\(1\{\cdot\}\)</span></td>
+                  <td>פונקציית אינדיקטור (מחזירה 1 אם התנאי מתקיים, 0 אחרת)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="watermark">ד"ר יורם סגל © כל הזכויות שמורות</div>
+    </div>
+  </body>
+</html>

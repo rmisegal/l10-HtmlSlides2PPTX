@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap');
+      
+      body {
+        font-family: 'Heebo', sans-serif;
+        direction: rtl;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: white;
+        color: #333333;
+        position: relative;
+      }
+      
+      .header {
+        background-color: #FFD700;
+        padding: 20px 80px;
+        color: #CC0000;
+        font-size: 36px;
+        font-weight: 700;
+      }
+      
+      .content-container {
+        padding: 30px 80px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+      
+      .accent-bar {
+        height: 4px;
+        width: 80px;
+        background-color: #4A90E2;
+        margin-bottom: 15px;
+      }
+      
+      .watermark {
+        position: absolute;
+        bottom: 20px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 14px;
+        opacity: 0.3;
+      }
+      
+      .rules-box {
+        background-color: #F8F9FA;
+        border-right: 4px solid #4A90E2;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 4px;
+      }
+      
+      .rule-item {
+        margin-bottom: 10px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      
+      .rule-item:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+      
+      .rule-metrics {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+        color: #666;
+        margin-top: 4px;
+      }
+      
+      .reference-box {
+        background-color: #F8F9FA;
+        border-right: 4px solid #4A90E2;
+        padding: 10px;
+        margin-top: 15px;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="header">
+        8. כריית כללי אסוציאציה ב-Python
+      </div>
+      <div class="content-container">
+        <div>
+          <div class="accent-bar"></div>
+          <h2 class="text-2xl font-bold text-blue-600 mb-4">סינון וניתוח כללים</h2>
+          
+          <div class="rules-box">
+            <h3 class="text-xl font-bold mb-3">כללים עם lift > 2:</h3>
+            <p class="mb-2">נמצאו 76 כללים עם ערך lift גבוה מ-2</p>
+            
+            <h4 class="font-bold mt-4 mb-2">כללים מובילים להכנסה נמוכה:</h4>
+            <div class="rule-item">
+              <p>{marital-status=Never-married, education=HS-grad} ⇒ {income=≤50K}</p>
+              <div class="rule-metrics">
+                <span>support: 0.24</span>
+                <span>confidence: 0.92</span>
+                <span>lift: 2.8</span>
+              </div>
+            </div>
+            
+            <div class="rule-item">
+              <p>{age=Young, education=Some-college} ⇒ {income=≤50K}</p>
+              <div class="rule-metrics">
+                <span>support: 0.21</span>
+                <span>confidence: 0.89</span>
+                <span>lift: 2.7</span>
+              </div>
+            </div>
+            
+            <div class="rule-item">
+              <p>{occupation=Service, hours-per-week=Part-time} ⇒ {income=≤50K}</p>
+              <div class="rule-metrics">
+                <span>support: 0.22</span>
+                <span>confidence: 0.95</span>
+                <span>lift: 2.9</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="reference-box">
+            <p>הקוד המלא זמין בקובץ: <strong>code_slide_24.py</strong></p>
+          </div>
+        </div>
+        
+        <div>
+          <div style="height: 500px;">
+            <canvas id="liftChart"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="watermark">ד"ר יורם סגל © כל הזכויות שמורות</div>
+    </div>
+    
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('liftChart').getContext('2d');
+        
+        // Data for the chart
+        const data = {
+          labels: ['lift < 1', '1 ≤ lift < 1.5', '1.5 ≤ lift < 2', '2 ≤ lift < 2.5', 'lift ≥ 2.5'],
+          datasets: [
+            {
+              label: 'מספר כללים',
+              data: [124, 756, 594, 52, 24],
+              backgroundColor: [
+                '#F8C471',
+                '#7FB3D5',
+                '#76D7C4',
+                '#4A90E2',
+                '#AF7AC5'
+              ],
+              borderColor: [
+                '#E67E22',
+                '#2980B9',
+                '#16A085',
+                '#2A70C2',
+                '#8E44AD'
+              ],
+              borderWidth: 1
+            }
+          ]
+        };
+        
+        // Chart configuration
+        const config = {
+          type: 'bar',
+          data: data,
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: false
+              },
+              title: {
+                display: true,
+                text: 'התפלגות כללי אסוציאציה לפי ערך Lift',
+                font: {
+                  size: 18
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                title: {
+                  display: true,
+                  text: 'מספר כללים'
+                }
+              },
+              x: {
+                title: {
+                  display: true,
+                  text: 'טווח ערכי Lift'
+                }
+              }
+            }
+          }
+        };
+        
+        // Create the chart
+        new Chart(ctx, config);
+      });
+    </script>
+  </body>
+</html>

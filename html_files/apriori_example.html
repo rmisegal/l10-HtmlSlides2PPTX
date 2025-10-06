@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap');
+      
+      body {
+        font-family: 'Heebo', sans-serif;
+        direction: rtl;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: white;
+        color: #333333;
+        position: relative;
+      }
+      
+      .header {
+        background-color: #FFD700;
+        padding: 20px 80px;
+        color: #CC0000;
+        font-size: 36px;
+        font-weight: 700;
+      }
+      
+      .content-container {
+        padding: 40px 80px;
+      }
+      
+      .accent-bar {
+        height: 4px;
+        width: 80px;
+        background-color: #4A90E2;
+        margin-bottom: 20px;
+      }
+      
+      .watermark {
+        position: absolute;
+        bottom: 20px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 14px;
+        opacity: 0.3;
+      }
+      
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+      }
+      
+      th {
+        background-color: #4A90E2;
+        color: white;
+        padding: 12px;
+        text-align: right;
+      }
+      
+      td {
+        padding: 12px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      
+      tr:nth-child(even) {
+        background-color: #f8fafc;
+      }
+      
+      .parameters-box {
+        background-color: #F8F9FA;
+        border-right: 4px solid #4A90E2;
+        padding: 16px;
+        margin-bottom: 20px;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="header">
+        דוגמה - אלגוריתם Apriori
+      </div>
+      <div class="content-container">
+        <div class="accent-bar"></div>
+        
+        <div class="parameters-box">
+          <p class="font-bold mb-2">פרמטרים:</p>
+          <p>s₀ = 30%, c₀ = 50%</p>
+        </div>
+        
+        <table>
+          <thead>
+            <tr>
+              <th>מעבר</th>
+              <th>מועמדים</th>
+              <th>קבוצות תכופות</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>
+                {בירה}, {לחם}, {ריבה}, {חמאת בוטנים}, {חלב}
+              </td>
+              <td>
+                {בירה}, {לחם}, {חלב}, {חמאת בוטנים}
+              </td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>
+                {בירה,לחם}, {בירה,חלב}, {בירה,חמאת בוטנים}, {לחם,חלב}, {לחם,חמאת בוטנים}, {חלב,חמאת בוטנים}
+              </td>
+              <td>
+                {לחם,חמאת בוטנים}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        
+        <div class="mt-6">
+          <h3 class="text-xl font-bold text-blue-600 mb-3">הסבר:</h3>
+          
+          <div class="mb-4">
+            <p class="font-medium">מעבר 1:</p>
+            <ul class="list-disc mr-6 mt-1 space-y-1">
+              <li>בודקים את התמיכה של כל פריט בודד</li>
+              <li>פריטים עם תמיכה ≥ 30% נשמרים</li>
+              <li>{ריבה} נפסל כי התמיכה שלו היא 20% &lt; 30%</li>
+            </ul>
+          </div>
+          
+          <div class="mb-4">
+            <p class="font-medium">מעבר 2:</p>
+            <ul class="list-disc mr-6 mt-1 space-y-1">
+              <li>יוצרים זוגות מהפריטים התכופים שנמצאו במעבר 1</li>
+              <li>בודקים את התמיכה של כל זוג</li>
+              <li>רק {לחם,חמאת בוטנים} עם תמיכה של 60% עובר את הסף</li>
+            </ul>
+          </div>
+          
+          <div class="mb-4">
+            <p class="font-medium">מעבר 3:</p>
+            <ul class="list-disc mr-6 mt-1 space-y-1">
+              <li>לא ניתן ליצור קבוצות בגודל 3 כי יש רק קבוצה אחת בגודל 2</li>
+              <li>האלגוריתם מסתיים</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="watermark">ד"ר יורם סגל © כל הזכויות שמורות</div>
+    </div>
+  </body>
+</html>

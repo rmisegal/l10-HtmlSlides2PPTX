@@ -1,0 +1,60 @@
+HTML to PowerPoint Converter - Complete Project Package
+========================================================
+
+Package Contents:
+-----------------
+
+1. html_files/ (27 HTML slides)
+   - index.html (main navigation file)
+   - 27 individual slide HTML files
+   - Topic: Association Rules Mining & Market Basket Analysis
+
+2. presentations/ (3 conversion modes)
+   
+   a) standard_mode/
+      - 27 PNG snapshots (1280x720 fixed viewport)
+      - presentation.pptx (27 slides, 1.4MB)
+      - Best for: Slides designed to fit viewport
+   
+   b) full_page_mode/
+      - 27 PNG snapshots (full page height captured)
+      - presentation.pptx (27 slides, 1.7MB)
+      - Best for: See all content on one slide (may be smaller)
+   
+   c) split_pages_mode/
+      - 42 PNG snapshots (long slides split into parts)
+      - presentation.pptx (42 slides, 2.1MB)
+      - Best for: Maintain readability of long slides
+
+3. python_code/
+   - html_to_ppt.py (main conversion script)
+   - requirements.txt (Python dependencies)
+
+4. README.md
+   - Complete documentation
+   - Setup instructions (Windows & Linux)
+   - Usage examples for all three modes
+   - Algorithm explanation
+
+Key Features:
+-------------
+✓ Cross-platform (Windows 11 PowerShell & Linux)
+✓ Three capture modes for different needs
+✓ Preserves Hebrew/English/Formula rendering
+✓ Each PowerPoint slide = one PNG image
+✓ Automatic slide splitting for long content
+✓ Command-line flags for easy control
+
+Usage Examples:
+---------------
+# Standard mode
+python python_code/html_to_ppt.py html_files output
+
+# Full-page mode
+python python_code/html_to_ppt.py html_files output --full-page
+
+# Split-pages mode
+python python_code/html_to_ppt.py html_files output --split-pages
+
+Total Package Size: 13 MB
+Generated: October 6, 2025

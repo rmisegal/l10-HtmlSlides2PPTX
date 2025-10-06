@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap');
+      
+      body {
+        font-family: 'Heebo', sans-serif;
+        direction: rtl;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: white;
+        color: #333333;
+        position: relative;
+      }
+      
+      .header {
+        background-color: #FFD700;
+        padding: 20px 80px;
+        color: #CC0000;
+        font-size: 36px;
+        font-weight: 700;
+      }
+      
+      .content-container {
+        padding: 30px 80px;
+        display: grid;
+        grid-template-rows: auto auto auto;
+        justify-content: space-evenly;
+      }
+      
+      .accent-bar {
+        height: 4px;
+        width: 80px;
+        background-color: #4A90E2;
+        margin-bottom: 15px;
+      }
+      
+      .watermark {
+        position: absolute;
+        bottom: 20px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 14px;
+        opacity: 0.3;
+      }
+      
+      .example-box {
+        background-color: #F8F9FA;
+        border-right: 4px solid #4A90E2;
+        padding: 15px;
+        margin: 15px 0;
+        border-radius: 4px;
+      }
+      
+      .calculation-container {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      
+      .calculation {
+        background-color: #F8F9FA;
+        padding: 12px;
+        flex: 1;
+        border-radius: 4px;
+      }
+      
+      .highlight {
+        color: #4A90E2;
+        font-weight: 500;
+      }
+      
+      .conclusion {
+        background-color: #E6F0FF;
+        border-right: 4px solid #4A90E2;
+        padding: 15px;
+        margin-top: 15px;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="header">
+        דוגמה
+      </div>
+      <div class="content-container">
+        <div>
+          <div class="accent-bar"></div>
+          <h2 class="text-2xl font-bold text-blue-600 mb-3">יישום האלגוריתם לכריית כללים</h2>
+          
+          <div class="example-box">
+            <p class="font-bold mb-1">נתונים: s₀ = 30%, c₀ = 50%</p>
+            <p>קבוצות פריטים תכופות:</p>
+            <p>L = {{בירה}, {לחם}, {חלב}, {חמאת בוטנים}, {לחם, חמאת בוטנים}}</p>
+          </div>
+        </div>
+        
+        <div>
+          <p class="text-lg">עבור ℓ = {לחם, חמאת בוטנים} יש לנו שתי תת-קבוצות:</p>
+          
+          <div class="calculation-container">
+            <div class="calculation">
+              <p class="font-medium">לחם ⇒ חמאת בוטנים</p>
+              <div class="mt-2">
+                <span class="highlight">support({לחם, חמאת בוטנים})</span> / <span class="highlight">support({לחם})</span> = 60/80 = 0.75 > 0.5
+              </div>
+            </div>
+            
+            <div class="calculation">
+              <p class="font-medium">חמאת בוטנים ⇒ לחם</p>
+              <div class="mt-2">
+                <span class="highlight">support({לחם, חמאת בוטנים})</span> / <span class="highlight">support({חמאת בוטנים})</span> = 60/60 = 1 > 0.5
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="conclusion">
+          <h3 class="text-xl font-bold mb-2">מסקנה:</h3>
+          <p class="text-lg">שני הכללים הבאים תקפים (עומדים בדרישות התמיכה והמהימנות):</p>
+          <div class="flex justify-evenly mt-2">
+            <div>
+              <p>חמאת בוטנים ⇒ לחם</p>
+              <p>תמיכה: 60%, מהימנות: 100%</p>
+            </div>
+            <div>
+              <p>לחם ⇒ חמאת בוטנים</p>
+              <p>תמיכה: 60%, מהימנות: 75%</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="watermark">ד"ר יורם סגל © כל הזכויות שמורות</div>
+    </div>
+  </body>
+</html>

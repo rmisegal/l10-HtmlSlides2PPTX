@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap');
+      
+      body {
+        font-family: 'Heebo', sans-serif;
+        direction: rtl;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: white;
+        color: #333333;
+        position: relative;
+      }
+      
+      .header {
+        background-color: #FFD700;
+        padding: 20px 80px;
+        color: #CC0000;
+        font-size: 36px;
+        font-weight: 700;
+      }
+      
+      .content-container {
+        padding: 40px 80px;
+      }
+      
+      .definition-box {
+        background-color: #F8F9FA;
+        border-right: 4px solid #4A90E2;
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 4px;
+      }
+      
+      .math-formula {
+        font-family: 'Times New Roman', Times, serif;
+        font-style: italic;
+        padding: 10px 0;
+        text-align: center;
+      }
+      
+      .accent-bar {
+        height: 4px;
+        width: 80px;
+        background-color: #4A90E2;
+        margin-bottom: 20px;
+      }
+      
+      .watermark {
+        position: absolute;
+        bottom: 20px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 14px;
+        opacity: 0.3;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="header">
+        הגדרות
+      </div>
+      <div class="content-container">
+        <div class="accent-bar"></div>
+        <h2 class="text-2xl font-bold text-blue-600 mb-6">הגדרות פורמליות</h2>
+        
+        <div class="definition-box">
+          <h3 class="text-xl font-bold mb-2">נתון:</h3>
+          <ul class="list-disc mr-6 space-y-2">
+            <li class="text-lg">קבוצת פריטים I = {I<sub>1</sub>, ..., I<sub>m</sub>}</li>
+            <li class="text-lg">מסד נתונים של טרנזקציות D = {t<sub>1</sub>, ..., t<sub>n</sub>} כאשר t<sub>i</sub> = {I<sub>i,1</sub>, ..., I<sub>i,m</sub>} ו-I<sub>i,j</sub> = 1 אם טרנזקציה i מכילה פריט j, ואפס אחרת.</li>
+          </ul>
+        </div>
+        
+        <div class="definition-box">
+          <h3 class="text-xl font-bold mb-2">כלל אסוציאציה:</h3>
+          <p class="text-lg mb-3">יהיו X ו-Y שתי תת-קבוצות זרות (itemsets) של I:</p>
+          
+          <div class="math-formula text-lg">
+            X, Y ⊂ I, X ∩ Y = ∅
+          </div>
+          
+          <p class="text-lg mt-3">אנו אומרים ש-Y מקושר ל-X (וכותבים X ⇒ Y) אם הופעת X בטרנזקציה "בדרך כלל" מרמזת ש-Y מופיע באותה טרנזקציה גם כן.</p>
+          
+          <p class="text-lg mt-3">אנו מזהים את X עם {X נרכש}</p>
+        </div>
+        
+        <div class="mt-6">
+          <h3 class="text-xl font-bold text-blue-600">דוגמה:</h3>
+          <p class="text-lg mt-2">
+            אם X = {לחם, חמאה} ו-Y = {ריבה}, אז הכלל X ⇒ Y אומר שאם לקוח קונה לחם וחמאה, אז סביר שהוא יקנה גם ריבה.
+          </p>
+        </div>
+      </div>
+      <div class="watermark">ד"ר יורם סגל © כל הזכויות שמורות</div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap');
+      
+      body {
+        font-family: 'Heebo', sans-serif;
+        direction: rtl;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: white;
+        color: #333333;
+        position: relative;
+      }
+      
+      .header {
+        background-color: #FFD700;
+        padding: 20px 80px;
+        color: #CC0000;
+        font-size: 36px;
+        font-weight: 700;
+      }
+      
+      .content-container {
+        padding: 20px 80px;
+        display: grid;
+        grid-template-rows: auto auto;
+      }
+      
+      .accent-bar {
+        height: 4px;
+        width: 80px;
+        background-color: #4A90E2;
+        margin-bottom: 15px;
+      }
+      
+      .watermark {
+        position: absolute;
+        bottom: 20px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 14px;
+        opacity: 0.3;
+      }
+      
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      
+      th {
+        background-color: #4A90E2;
+        color: white;
+        padding: 10px;
+        text-align: right;
+      }
+      
+      td {
+        padding: 8px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      
+      tr:nth-child(even) {
+        background-color: #f8fafc;
+      }
+      
+      .chart-container {
+        display: flex;
+        justify-content: space-evenly;
+        margin-top: 20px;
+      }
+      
+      .chart-box {
+        width: 48%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="header">
+        Lift ו-Conviction של כללים מסוימים
+      </div>
+      <div class="content-container">
+        <div>
+          <div class="accent-bar"></div>
+          
+          <table>
+            <thead>
+              <tr>
+                <th>כלל</th>
+                <th>Lift</th>
+                <th>Conviction</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>לחם ⇒ חמאת בוטנים</td>
+                <td>5/4</td>
+                <td>8/5</td>
+              </tr>
+              <tr>
+                <td>חמאת בוטנים ⇒ לחם</td>
+                <td>5/4</td>
+                <td>∞</td>
+              </tr>
+              <tr>
+                <td>בירה ⇒ לחם</td>
+                <td>5/8</td>
+                <td>2/5</td>
+              </tr>
+              <tr>
+                <td>חמאת בוטנים ⇒ ריבה</td>
+                <td>5/3</td>
+                <td>6/5</td>
+              </tr>
+              <tr>
+                <td>ריבה ⇒ חמאת בוטנים</td>
+                <td>5/3</td>
+                <td>∞</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="chart-container">
+          <div class="chart-box">
+            <h3 class="text-lg font-bold text-blue-600 mb-2">השוואת ערכי Lift</h3>
+            <div style="height: 200px;">
+              <canvas id="liftChart"></canvas>
+            </div>
+          </div>
+          
+          <div class="chart-box">
+            <h3 class="text-lg font-bold text-blue-600 mb-2">השוואת ערכי Conviction</h3>
+            <div style="height: 200px;">
+              <canvas id="convictionChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="watermark">ד"ר יורם סגל © כל הזכויות שמורות</div>
+    </div>
+    
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        // Data for charts
+        const rules = [
+          'לחם ⇒ חמאת בוטנים',
+          'חמאת בוטנים ⇒ לחם',
+          'בירה ⇒ לחם',
+          'חמאת בוטנים ⇒ ריבה',
+          'ריבה ⇒ חמאת בוטנים'
+        ];
+        
+        // Lift values (5/4, 5/4, 5/8, 5/3, 5/3)
+        const liftValues = [1.25, 1.25, 0.625, 1.667, 1.667];
+        
+        // Conviction values (8/5, infinity, 2/5, 6/5, infinity)
+        // Using 5 for infinity for visualization purposes
+        const convictionValues = [1.6, 5, 0.4, 1.2, 5];
+        
+        // Lift Chart
+        const liftCtx = document.getElementById('liftChart').getContext('2d');
+        new Chart(liftCtx, {
+          type: 'bar',
+          data: {
+            labels: rules,
+            datasets: [{
+              label: 'Lift',
+              data: liftValues,
+              backgroundColor: '#4A90E2',
+              borderColor: '#2c6cb0',
+              borderWidth: 1
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: false
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                grid: {
+                  display: true
+                },
+                ticks: {
+                  font: {
+                    size: 12
+                  }
+                }
+              },
+              y: {
+                grid: {
+                  display: false
+                },
+                ticks: {
+                  font: {
+                    size: 12
+                  }
+                }
+              }
+            }
+          }
+        });
+        
+        // Conviction Chart
+        const convictionCtx = document.getElementById('convictionChart').getContext('2d');
+        new Chart(convictionCtx, {
+          type: 'bar',
+          data: {
+            labels: rules,
+            datasets: [{
+              label: 'Conviction',
+              data: convictionValues,
+              backgroundColor: '#CC0000',
+              borderColor: '#990000',
+              borderWidth: 1
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: false
+              },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    const value = context.raw;
+                    return value === 5 ? 'Conviction: ∞' : `Conviction: ${value}`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                grid: {
+                  display: true
+                },
+                ticks: {
+                  font: {
+                    size: 12
+                  },
+                  callback: function(value) {
+                    return value === 5 ? '∞' : value;
+                  }
+                }
+              },
+              y: {
+                grid: {
+                  display: false
+                },
+                ticks: {
+                  font: {
+                    size: 12
+                  }
+                }
+              }
+            }
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

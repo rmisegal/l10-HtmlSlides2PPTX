@@ -1,0 +1,14 @@
+# HTML to PowerPoint Converter - Requirements
+# ============================================
+
+# Web automation and screenshot capture
+selenium==4.15.2
+webdriver-manager==4.0.1
+
+# PowerPoint creation
+python-pptx==0.6.23
+
+# Image processing
+Pillow==10.1.0
+
+# Additional utilities

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap');
+      
+      body {
+        font-family: 'Heebo', sans-serif;
+        direction: rtl;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: white;
+        color: #333333;
+        position: relative;
+      }
+      
+      .header {
+        background-color: #FFD700;
+        padding: 20px 80px;
+        color: #CC0000;
+        font-size: 36px;
+        font-weight: 700;
+      }
+      
+      .content-container {
+        padding: 30px 80px;
+        display: flex;
+        justify-content: space-between;
+      }
+      
+      .text-content {
+        flex: 1;
+        padding-left: 40px;
+      }
+      
+      .code-content {
+        flex: 1;
+        background-color: #F8F9FA;
+        border-radius: 8px;
+        padding: 15px;
+        font-family: 'Courier New', monospace;
+        direction: ltr;
+        overflow-x: auto;
+        max-height: 500px;
+      }
+      
+      .accent-bar {
+        height: 4px;
+        width: 80px;
+        background-color: #4A90E2;
+        margin-bottom: 15px;
+      }
+      
+      .watermark {
+        position: absolute;
+        bottom: 20px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 14px;
+        opacity: 0.3;
+      }
+      
+      .step {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 12px;
+      }
+      
+      .step-number {
+        background-color: #4A90E2;
+        color: white;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: 12px;
+        flex-shrink: 0;
+      }
+      
+      .code-line {
+        margin-bottom: 6px;
+        padding-left: 20px;
+      }
+      
+      .code-comment {
+        color: #6B7280;
+      }
+      
+      .keyword {
+        color: #7952B3;
+      }
+      
+      .function {
+        color: #0D6EFD;
+      }
+      
+      .string {
+        color: #198754;
+      }
+      
+      .reference-box {
+        background-color: #F8F9FA;
+        border-right: 4px solid #4A90E2;
+        padding: 10px;
+        margin-top: 15px;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="header">
+        כריית כללים מקבוצות פריטים תכופות
+      </div>
+      <div class="content-container">
+        <div class="text-content">
+          <div class="accent-bar"></div>
+          <h2 class="text-2xl font-bold text-blue-600 mb-4">תהליך דו-שלבי</h2>
+          
+          <div class="step">
+            <div class="step-number">1</div>
+            <div>
+              <p class="text-lg font-medium">מצא קבוצות פריטים תכופות</p>
+              <p class="text-base">(קבוצות עם תמיכה מעל סף s₀)</p>
+            </div>
+          </div>
+          
+          <div class="step">
+            <div class="step-number">2</div>
+            <div>
+              <p class="text-lg font-medium">צור כללים מקבוצות פריטים תכופות</p>
+            </div>
+          </div>
+          
+          <div class="mt-6">
+            <h3 class="text-xl font-bold mb-2">קלט:</h3>
+            <ul class="list-disc mr-6 space-y-1">
+              <li>D - מסד נתונים</li>
+              <li>I - אוסף כל הפריטים</li>
+              <li>L - אוסף כל קבוצות הפריטים התכופות</li>
+              <li>s₀, c₀ - ספי תמיכה ומהימנות</li>
+            </ul>
+          </div>
+          
+          <div class="mt-3">
+            <h3 class="text-xl font-bold mb-2">פלט:</h3>
+            <p>R - כללי אסוציאציה העומדים ב-s₀ ו-c₀</p>
+          </div>
+          
+          <div class="reference-box">
+            <p>הקוד המלא זמין בקובץ: <strong>algorithm_01.py</strong></p>
+          </div>
+        </div>
+        
+        <div class="code-content">
+          <div class="code-line"><span class="keyword">def</span> <span class="function">generate_association_rules</span>(D, I, L, s0, c0):</div>
+          <div class="code-line">    R = <span class="function">set</span>()</div>
+          <div class="code-line">&nbsp;</div>
+          <div class="code-line">    <span class="keyword">for</span> itemset <span class="keyword">in</span> L:</div>
+          <div class="code-line">        <span class="code-comment"># יצירת תתי-קבוצות לא ריקות</span></div>
+          <div class="code-line">        subsets = <span class="function">get_all_subsets</span>(itemset, exclude_empty=<span class="keyword">True</span>)</div>
+          <div class="code-line">&nbsp;</div>
+          <div class="code-line">        <span class="keyword">for</span> x <span class="keyword">in</span> subsets:</div>
+          <div class="code-line">            <span class="code-comment"># חישוב מהימנות</span></div>
+          <div class="code-line">            support_itemset = <span class="function">calculate_support</span>(itemset, D)</div>
+          <div class="code-line">            support_x = <span class="function">calculate_support</span>(x, D)</div>
+          <div class="code-line">&nbsp;</div>
+          <div class="code-line">            <span class="keyword">if</span> support_x > 0:</div>
+          <div class="code-line">                confidence = support_itemset / support_x</div>
+          <div class="code-line">&nbsp;</div>
+          <div class="code-line">                <span class="keyword">if</span> confidence >= c0:</div>
+          <div class="code-line">                    <span class="code-comment"># יצירת כלל: x => (itemset \ x)</span></div>
+          <div class="code-line">                    consequent = itemset - x</div>
+          <div class="code-line">                    rule = (x, consequent, support_itemset, confidence)</div>
+          <div class="code-line">                    R.add(rule)</div>
+          <div class="code-line">&nbsp;</div>
+          <div class="code-line">    <span class="keyword">return</span> R</div>
+        </div>
+      </div>
+      <div class="watermark">ד"ר יורם סגל © כל הזכויות שמורות</div>
+    </div>
+  </body>
+</html>

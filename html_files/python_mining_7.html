@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap');
+      
+      body {
+        font-family: 'Heebo', sans-serif;
+        direction: rtl;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: white;
+        color: #333333;
+        position: relative;
+      }
+      
+      .header {
+        background-color: #FFD700;
+        padding: 20px 80px;
+        color: #CC0000;
+        font-size: 36px;
+        font-weight: 700;
+      }
+      
+      .content-container {
+        padding: 30px 80px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+      
+      .accent-bar {
+        height: 4px;
+        width: 80px;
+        background-color: #4A90E2;
+        margin-bottom: 15px;
+      }
+      
+      .watermark {
+        position: absolute;
+        bottom: 20px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 14px;
+        opacity: 0.3;
+      }
+      
+      .stats-box {
+        background-color: #F8F9FA;
+        border-right: 4px solid #4A90E2;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 4px;
+      }
+      
+      .reference-box {
+        background-color: #F8F9FA;
+        border-right: 4px solid #4A90E2;
+        padding: 10px;
+        margin-top: 15px;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="header">
+        7. כריית כללי אסוציאציה ב-Python
+      </div>
+      <div class="content-container">
+        <div>
+          <div class="accent-bar"></div>
+          <h2 class="text-2xl font-bold text-blue-600 mb-4">סיכום כללים</h2>
+          
+          <div class="stats-box">
+            <h3 class="text-xl font-bold mb-2">סטטיסטיקות כלליות:</h3>
+            <p class="mb-1"><strong>מספר כללים:</strong> 1550</p>
+            <p class="mb-1"><strong>התפלגות אורך:</strong> 2→107, 3→486, 4→957</p>
+          </div>
+          
+          <div class="stats-box">
+            <h3 class="text-xl font-bold mb-2">סטטיסטיקות מדדים:</h3>
+            <div class="flex justify-evenly">
+              <div>
+                <p><strong>תמיכה:</strong></p>
+                <p>מינימום: 0.20</p>
+                <p>מקסימום: 0.76</p>
+                <p>ממוצע: 0.31</p>
+              </div>
+              <div>
+                <p><strong>מהימנות:</strong></p>
+                <p>מינימום: 0.70</p>
+                <p>מקסימום: 1.00</p>
+                <p>ממוצע: 0.83</p>
+              </div>
+              <div>
+                <p><strong>Lift:</strong></p>
+                <p>מינימום: 0.92</p>
+                <p>מקסימום: 3.25</p>
+                <p>ממוצע: 1.45</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="reference-box">
+            <p>הקוד המלא זמין בקובץ: <strong>code_slide_23.py</strong></p>
+          </div>
+        </div>
+        
+        <div>
+          <div style="height: 500px;">
+            <canvas id="rulesChart"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="watermark">ד"ר יורם סגל © כל הזכויות שמורות</div>
+    </div>
+    
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('rulesChart').getContext('2d');
+        
+        // Data for the chart
+        const data = {
+          labels: ['אורך 2', 'אורך 3', 'אורך 4'],
+          datasets: [
+            {
+              label: 'מספר כללים',
+              data: [107, 486, 957],
+              backgroundColor: [
+                '#4A90E2',
+                '#36A2EB',
+                '#9BD0F5'
+              ],
+              borderColor: [
+                '#2A70C2',
+                '#1682CB',
+                '#7BB0D5'
+              ],
+              borderWidth: 1
+            }
+          ]
+        };
+        
+        // Chart configuration
+        const config = {
+          type: 'pie',
+          data: data,
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: {
+                  font: {
+                    size: 14
+                  }
+                }
+              },
+              title: {
+                display: true,
+                text: 'התפלגות כללי אסוציאציה לפי אורך',
+                font: {
+                  size: 18
+                }
+              },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    const label = context.label || '';
+                    const value = context.raw || 0;
+                    const total = context.dataset.data.reduce((acc, val) => acc + val, 0);
+                    const percentage = Math.round((value / total) * 100);
+                    return `${label}: ${value} (${percentage}%)`;
+                  }
+                }
+              }
+            }
+          }
+        };
+        
+        // Create the chart
+        new Chart(ctx, config);
+      });
+    </script>
+  </body>
+</html>
